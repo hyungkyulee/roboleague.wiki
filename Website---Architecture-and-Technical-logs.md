@@ -119,3 +119,21 @@ drwxr-xr-x   5 albert  staff  160  9 Mar 13:05 Persistence/
 -rw-r--r--   1 albert  staff  540  9 Mar 12:47 roboticists.sln
 (albert) ~/_dev/_web/roboticists $ 
 ```
+
+```
+(albert) ~/_dev/_web/roboticists $ dotnet sln list
+No projects found in the solution.
+(albert) ~/_dev/_web/roboticists $ dotnet sln add Domain/ Application/ Persistence/ API/
+Project `Domain/Domain.csproj` added to the solution.
+Project `Application/Application.csproj` added to the solution.
+Project `Persistence/Persistence.csproj` added to the solution.
+Project `API/API.csproj` added to the solution.
+(albert) ~/_dev/_web/roboticists $ dotnet sln list
+Project(s)
+----------
+Domain/Domain.csproj
+Application/Application.csproj
+Persistence/Persistence.csproj
+API/API.csproj
+(albert) ~/_dev/_web/roboticists $ 
+```
