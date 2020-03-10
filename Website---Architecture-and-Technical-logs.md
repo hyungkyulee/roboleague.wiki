@@ -1,6 +1,8 @@
 
 git link : 
 
+check the dotnet cli help
+```
 (albert) ~/_dev/_web/roboticists $ dotnet -h
 .NET Core SDK (3.1.101)
 Usage: dotnet [runtime-options] [path-to-application] [arguments]
@@ -52,13 +54,19 @@ Additional commands from bundled tools:
   watch             Start a file watcher that runs a command when files change.
 
 Run 'dotnet [command] --help' for more information on a command.
+```
+
+Set the work forlder and link to git
+```
 (albert) ~/_dev/_web/roboticists $ ls -al
 total 4
 drwxr-xr-x   4 albert  staff  128  8 Mar 22:15 ./
 drwxr-xr-x   7 albert  staff  224  8 Mar 22:14 ../
 drwxr-xr-x  12 albert  staff  384  8 Mar 22:15 .git/
 -rw-r--r--   1 albert  staff   66  8 Mar 22:15 README.md
+```
 
+create solution
 ```
 (albert) ~/_dev/_web/roboticists $ dotnet new sln
 Getting ready...
@@ -70,6 +78,10 @@ drwxr-xr-x   7 albert  staff  224  8 Mar 22:14 ../
 drwxr-xr-x  12 albert  staff  384  8 Mar 22:15 .git/
 -rw-r--r--   1 albert  staff   66  8 Mar 22:15 README.md
 -rw-r--r--   1 albert  staff  540  9 Mar 12:47 roboticists.sln
+```
+
+create an basic class library, named 'Domain', 'Application', Persistence according to the architecture.  
+```
 (albert) ~/_dev/_web/roboticists $ dotnet new  classlib -n Domain
 The template "Class library" was created successfully.
 
@@ -96,7 +108,10 @@ Running 'dotnet restore' on Persistence/Persistence.csproj...
   Restore completed in 202.77 ms for /Users/albert/_dev/_web/roboticists/Persistence/Persistence.csproj.
 
 Restore succeeded.
+```
 
+create a basic .net webapi, named API
+```
 (albert) ~/_dev/_web/roboticists $ dotnet new webapi -n API
 The template "ASP.NET Core Web API" was created successfully.
 
@@ -105,7 +120,10 @@ Running 'dotnet restore' on API/API.csproj...
   Restore completed in 119.13 ms for /Users/albert/_dev/_web/roboticists/API/API.csproj.
 
 Restore succeeded.
+```
 
+check the folder hierarchy of the architecture.
+```
 (albert) ~/_dev/_web/roboticists $ ls -al
 total 8
 drwxr-xr-x   9 albert  staff  288  9 Mar 13:06 ./
@@ -120,6 +138,7 @@ drwxr-xr-x   5 albert  staff  160  9 Mar 13:05 Persistence/
 (albert) ~/_dev/_web/roboticists $ 
 ```
 
+link the projects to solution
 ```
 (albert) ~/_dev/_web/roboticists $ dotnet sln list
 No projects found in the solution.
@@ -137,3 +156,20 @@ Persistence/Persistence.csproj
 API/API.csproj
 (albert) ~/_dev/_web/roboticists $ 
 ```
+
+each project needs to have a reference to other projects according to a dependency.
+```
+(albert) ~/_dev/_web/roboticists $ cd Application/
+(albert) ~/_dev/_web/roboticists/Application $ dotnet add reference ../Domain/ ../Persistence/
+Reference `..\Domain\Domain.csproj` added to the project.
+Reference `..\Persistence\Persistence.csproj` added to the project.
+
+(albert) ~/_dev/_web/roboticists $ cd API
+(albert) ~/_dev/_web/roboticists/API $ dotnet add reference ../Application/
+Reference `..\Application\Application.csproj` added to the project.
+
+(albert) ~/_dev/_web/roboticists $ cd Persistence/
+(albert) ~/_dev/_web/roboticists/Persistence $ dotnet add reference ../Domain/
+Reference `..\Domain\Domain.csproj` added to the project.
+```
+
